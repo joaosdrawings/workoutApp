@@ -5,456 +5,379 @@ import {
   ScrollView,
   StyleSheet,
   TouchableOpacity,
-  Image,
+  Alert,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 
-export default function ProfileScreen({ onLogout }: { onLogout: () => void }) {
-  const stats = [
-    { label: 'Total Workouts', value: '124', icon: 'barbell' as const, color: '#e74c3c' },
-    { label: 'Hours Trained', value: '89', icon: 'time' as const, color: '#3498db' },
-    { label: 'Current Streak', value: '12', icon: 'flame' as const, color: '#f39c12' },
-    { label: 'PRs Set', value: '18', icon: 'trophy' as const, color: '#f39c12' },
-  ];
-
-  const achievements = [
-    { name: 'First Workout', icon: 'star', color: '#f39c12', unlocked: true },
-    { name: '7 Day Streak', icon: 'flame', color: '#e74c3c', unlocked: true },
-    { name: '50 Workouts', icon: 'trophy', color: '#f39c12', unlocked: true },
-    { name: '100 Workouts', icon: 'medal', color: '#9b59b6', unlocked: false },
-    { name: 'Bench Press PR', icon: 'barbell', color: '#27ae60', unlocked: true },
-    { name: '30 Day Streak', icon: 'flame', color: '#e74c3c', unlocked: false },
-  ];
-
-  const menuItems = [
-    { title: 'Edit Profile', icon: 'person-outline' as const, color: '#3498db' },
-    { title: 'Goals & Progress', icon: 'trending-up-outline' as const, color: '#27ae60' },
-    { title: 'Workout History', icon: 'calendar-outline' as const, color: '#9b59b6' },
-    { title: 'Body Measurements', icon: 'fitness-outline' as const, color: '#e74c3c' },
-    { title: 'Settings', icon: 'settings-outline' as const, color: '#94a3b8' },
-    { title: 'Help & Support', icon: 'help-circle-outline' as const, color: '#94a3b8' },
-  ];
+export default function ProfileScreen({ navigation }: any) {
+  const handleLogout = () => {
+    Alert.alert('Logout', 'Are you sure you want to logout?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Logout',
+        style: 'destructive',
+        onPress: () => {
+          // Clear auth state - this would be handled by App.tsx
+          navigation.getParent()?.getParent()?.setOptions({
+            userProfile: null,
+          });
+        },
+      },
+    ]);
+  };
 
   return (
-    <LinearGradient colors={['#1a1a2e', '#16213e']} style={styles.container}>
+    <View style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Profile</Text>
+      </View>
+
       <ScrollView showsVerticalScrollIndicator={false}>
-        {/* Header */}
-        <View style={styles.header}>
-          <View style={styles.profileImageContainer}>
-            <LinearGradient
-              colors={['#e74c3c', '#c0392b']}
-              style={styles.profileImageGradient}
-            >
-              <Ionicons name="person" size={48} color="#fff" />
-            </LinearGradient>
-            <TouchableOpacity style={styles.editImageButton}>
-              <Ionicons name="camera" size={18} color="#fff" />
-            </TouchableOpacity>
+        {/* User Info Card */}
+        <View style={styles.userCard}>
+          <View style={styles.avatarContainer}>
+            <Ionicons name="person-circle" size={80} color="#999" />
           </View>
           <Text style={styles.userName}>John Doe</Text>
-          <Text style={styles.userEmail}>john.doe@email.com</Text>
-          <View style={styles.memberBadge}>
-            <Ionicons name="star" size={14} color="#f39c12" />
-            <Text style={styles.memberText}>Pro Member</Text>
+          <Text style={styles.userStats}>Level 5 • Member since 2024</Text>
+        </View>
+
+        {/* Stats Grid */}
+        <View style={styles.statsGrid}>
+          <View style={styles.statCard}>
+            <Text style={styles.statValue}>156</Text>
+            <Text style={styles.statLabel}>Workouts</Text>
+          </View>
+          <View style={styles.statCard}>
+            <Text style={styles.statValue}>1,240</Text>
+            <Text style={styles.statLabel}>Total Sets</Text>
+          </View>
+          <View style={styles.statCard}>
+            <Text style={styles.statValue}>89</Text>
+            <Text style={styles.statLabel}>Days Streak</Text>
           </View>
         </View>
 
-        {/* Stats */}
-        <View style={styles.statsContainer}>
-          {stats.map((stat, index) => (
-            <View key={index} style={styles.statCard}>
-              <View style={[styles.statIconContainer, { backgroundColor: stat.color + '20' }]}>
-                <Ionicons name={stat.icon} size={24} color={stat.color} />
-              </View>
-              <Text style={styles.statValue}>{stat.value}</Text>
-              <Text style={styles.statLabel}>{stat.label}</Text>
+        {/* Personal Records */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="trophy" size={20} color="#000" />
+            <Text style={styles.sectionTitle}>Personal Records</Text>
+          </View>
+          <View style={styles.recordCard}>
+            <View>
+              <Text style={styles.recordExercise}>Bench Press</Text>
+              <Text style={styles.recordValue}>315 lbs</Text>
             </View>
-          ))}
+            <Text style={styles.recordDate}>2 weeks ago</Text>
+          </View>
+          <View style={styles.recordCard}>
+            <View>
+              <Text style={styles.recordExercise}>Deadlift</Text>
+              <Text style={styles.recordValue}>495 lbs</Text>
+            </View>
+            <Text style={styles.recordDate}>3 weeks ago</Text>
+          </View>
+          <View style={styles.recordCard}>
+            <View>
+              <Text style={styles.recordExercise}>Squat</Text>
+              <Text style={styles.recordValue}>405 lbs</Text>
+            </View>
+            <Text style={styles.recordDate}>1 week ago</Text>
+          </View>
         </View>
 
         {/* Achievements */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
+            <Ionicons name="star" size={20} color="#000" />
             <Text style={styles.sectionTitle}>Achievements</Text>
-            <TouchableOpacity>
-              <Text style={styles.seeAll}>See All</Text>
-            </TouchableOpacity>
           </View>
           <View style={styles.achievementsGrid}>
-            {achievements.map((achievement, index) => (
-              <View
-                key={index}
-                style={[
-                  styles.achievementCard,
-                  !achievement.unlocked && styles.achievementLocked,
-                ]}
-              >
-                <View
-                  style={[
-                    styles.achievementIcon,
-                    { backgroundColor: achievement.color + '20' },
-                    !achievement.unlocked && styles.achievementIconLocked,
-                  ]}
-                >
-                  <Ionicons
-                    name={achievement.icon as any}
-                    size={28}
-                    color={achievement.unlocked ? achievement.color : '#64748b'}
-                  />
-                </View>
-                <Text
-                  style={[
-                    styles.achievementName,
-                    !achievement.unlocked && styles.achievementNameLocked,
-                  ]}
-                >
-                  {achievement.name}
-                </Text>
-              </View>
-            ))}
+            <View style={styles.achievementBadge}>
+              <Text style={styles.badgeIcon}>🔥</Text>
+              <Text style={styles.badgeLabel}>7 Day Streak</Text>
+            </View>
+            <View style={styles.achievementBadge}>
+              <Text style={styles.badgeIcon}>💪</Text>
+              <Text style={styles.badgeLabel}>100 Workouts</Text>
+            </View>
+            <View style={styles.achievementBadge}>
+              <Text style={styles.badgeIcon}>⭐</Text>
+              <Text style={styles.badgeLabel}>PR Master</Text>
+            </View>
+            <View style={styles.achievementBadge}>
+              <Text style={styles.badgeIcon}>🎯</Text>
+              <Text style={styles.badgeLabel}>Goal Crusher</Text>
+            </View>
           </View>
         </View>
 
         {/* Weekly Progress */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>This Week</Text>
-          <View style={styles.progressCard}>
-            <View style={styles.progressHeader}>
-              <View>
-                <Text style={styles.progressTitle}>Workout Goal</Text>
-                <Text style={styles.progressSubtitle}>4 of 5 workouts completed</Text>
-              </View>
-              <Text style={styles.progressPercentage}>80%</Text>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="bar-chart" size={20} color="#000" />
+            <Text style={styles.sectionTitle}>Weekly Progress</Text>
+          </View>
+          <View style={styles.weekChart}>
+            <View style={styles.dayChart}>
+              <Text style={styles.dayLabel}>Mon</Text>
+              <View style={[styles.bar, { height: 60 }]} />
             </View>
-            <View style={styles.progressBarContainer}>
-              <View style={styles.progressBarBg}>
-                <LinearGradient
-                  colors={['#e74c3c', '#c0392b']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={[styles.progressBarFill, { width: '80%' }]}
-                />
-              </View>
+            <View style={styles.dayChart}>
+              <Text style={styles.dayLabel}>Tue</Text>
+              <View style={[styles.bar, { height: 80 }]} />
             </View>
-            <View style={styles.weekDays}>
-              {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
-                <View
-                  key={index}
-                  style={[
-                    styles.dayCircle,
-                    index < 4 && styles.dayCircleActive,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.dayText,
-                      index < 4 && styles.dayTextActive,
-                    ]}
-                  >
-                    {day}
-                  </Text>
-                </View>
-              ))}
+            <View style={styles.dayChart}>
+              <Text style={styles.dayLabel}>Wed</Text>
+              <View style={[styles.bar, { height: 40 }]} />
+            </View>
+            <View style={styles.dayChart}>
+              <Text style={styles.dayLabel}>Thu</Text>
+              <View style={[styles.bar, { height: 90 }]} />
+            </View>
+            <View style={styles.dayChart}>
+              <Text style={styles.dayLabel}>Fri</Text>
+              <View style={[styles.bar, { height: 70 }]} />
+            </View>
+            <View style={styles.dayChart}>
+              <Text style={styles.dayLabel}>Sat</Text>
+              <View style={[styles.bar, { height: 85 }]} />
+            </View>
+            <View style={styles.dayChart}>
+              <Text style={styles.dayLabel}>Sun</Text>
+              <View style={[styles.bar, { height: 55 }]} />
             </View>
           </View>
         </View>
 
-        {/* Menu Items */}
+        {/* Menu */}
         <View style={styles.section}>
-          {menuItems.map((item, index) => (
-            <TouchableOpacity key={index} style={styles.menuItem}>
-              <View style={styles.menuItemLeft}>
-                <View style={[styles.menuIcon, { backgroundColor: item.color + '20' }]}>
-                  <Ionicons name={item.icon} size={22} color={item.color} />
-                </View>
-                <Text style={styles.menuItemText}>{item.title}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#94a3b8" />
-            </TouchableOpacity>
-          ))}
+          <TouchableOpacity style={styles.menuItem}>
+            <View style={styles.menuLeft}>
+              <Ionicons name="settings" size={20} color="#000" />
+              <Text style={styles.menuText}>Settings</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#999" />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.menuItem}>
+            <View style={styles.menuLeft}>
+              <Ionicons name="help-circle" size={20} color="#000" />
+              <Text style={styles.menuText}>Help & Support</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#999" />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.menuItem}>
+            <View style={styles.menuLeft}>
+              <Ionicons name="document-text" size={20} color="#000" />
+              <Text style={styles.menuText}>Privacy Policy</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color="#999" />
+          </TouchableOpacity>
         </View>
 
         {/* Logout Button */}
-        <TouchableOpacity style={styles.logoutButton} onPress={onLogout}>
-          <Ionicons name="log-out-outline" size={20} color="#e74c3c" />
-          <Text style={styles.logoutText}>Logout</Text>
-        </TouchableOpacity>
-
-        <View style={styles.footer}>
-          <Text style={styles.footerText}>Version 1.0.0</Text>
-          <Text style={styles.footerText}>FitTrack Pro © 2026</Text>
+        <View style={styles.logoutSection}>
+          <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+            <Ionicons name="log-out" size={20} color="#f00" />
+            <Text style={styles.logoutButtonText}>Logout</Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f5',
   },
   header: {
-    alignItems: 'center',
     paddingTop: 60,
-    paddingBottom: 30,
+    paddingBottom: 20,
     paddingHorizontal: 20,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
   },
-  profileImageContainer: {
-    position: 'relative',
+  headerTitle: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  userCard: {
+    backgroundColor: '#fff',
+    margin: 20,
+    padding: 20,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#eee',
+  },
+  avatarContainer: {
     marginBottom: 16,
   },
-  profileImageGradient: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 4,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-  },
-  editImageButton: {
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#3498db',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 3,
-    borderColor: '#1a1a2e',
-  },
   userName: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginBottom: 4,
   },
-  userEmail: {
-    fontSize: 16,
-    color: '#94a3b8',
-    marginBottom: 12,
-  },
-  memberBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(243, 156, 18, 0.2)',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-    gap: 6,
-  },
-  memberText: {
+  userStats: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#f39c12',
+    color: '#999',
   },
-  statsContainer: {
+  statsGrid: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: 20,
+    marginHorizontal: 20,
+    marginBottom: 20,
     gap: 12,
-    marginBottom: 24,
   },
   statCard: {
     flex: 1,
-    minWidth: '47%',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 16,
-    padding: 16,
+    backgroundColor: '#fff',
+    paddingVertical: 16,
     alignItems: 'center',
-  },
-  statIconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#eee',
   },
   statValue: {
-    fontSize: 24,
+    fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginBottom: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: '#94a3b8',
-    textAlign: 'center',
+    color: '#999',
   },
   section: {
+    marginHorizontal: 20,
     marginBottom: 24,
-    paddingHorizontal: 20,
   },
   sectionHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 12,
+    gap: 8,
   },
   sectionTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 16,
+    color: '#000',
   },
-  seeAll: {
-    fontSize: 14,
-    color: '#e74c3c',
+  recordCard: {
+    backgroundColor: '#fff',
+    padding: 16,
+    marginBottom: 8,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#eee',
+  },
+  recordExercise: {
+    fontSize: 16,
     fontWeight: '600',
+    color: '#000',
+    marginBottom: 4,
+  },
+  recordValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  recordDate: {
+    fontSize: 12,
+    color: '#999',
   },
   achievementsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 12,
   },
-  achievementCard: {
-    width: '31%',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 16,
-    padding: 12,
+  achievementBadge: {
+    width: '48%',
+    backgroundColor: '#fff',
+    paddingVertical: 16,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#eee',
   },
-  achievementLocked: {
-    opacity: 0.5,
-  },
-  achievementIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    justifyContent: 'center',
-    alignItems: 'center',
+  badgeIcon: {
+    fontSize: 32,
     marginBottom: 8,
   },
-  achievementIconLocked: {
-    backgroundColor: 'rgba(100, 116, 139, 0.2)',
-  },
-  achievementName: {
-    fontSize: 11,
-    color: '#fff',
+  badgeLabel: {
+    fontSize: 12,
     textAlign: 'center',
-    lineHeight: 14,
+    color: '#000',
+    fontWeight: '600',
   },
-  achievementNameLocked: {
-    color: '#64748b',
-  },
-  progressCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 16,
+  weekChart: {
+    flexDirection: 'row',
+    backgroundColor: '#fff',
     padding: 20,
-  },
-  progressHeader: {
-    flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
+    alignItems: 'flex-end',
+    height: 180,
+    borderWidth: 1,
+    borderColor: '#eee',
+    gap: 4,
   },
-  progressTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#fff',
-    marginBottom: 4,
-  },
-  progressSubtitle: {
-    fontSize: 13,
-    color: '#94a3b8',
-  },
-  progressPercentage: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#e74c3c',
-  },
-  progressBarContainer: {
-    marginBottom: 16,
-  },
-  progressBarBg: {
-    height: 8,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    borderRadius: 4,
-    overflow: 'hidden',
-  },
-  progressBarFill: {
-    height: '100%',
-    borderRadius: 4,
-  },
-  weekDays: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  dayCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    justifyContent: 'center',
+  dayChart: {
+    flex: 1,
     alignItems: 'center',
   },
-  dayCircleActive: {
-    backgroundColor: '#e74c3c',
+  bar: {
+    width: '100%',
+    backgroundColor: '#000',
+    marginBottom: 8,
   },
-  dayText: {
-    fontSize: 13,
+  dayLabel: {
+    fontSize: 12,
+    color: '#999',
     fontWeight: '600',
-    color: '#64748b',
-  },
-  dayTextActive: {
-    color: '#fff',
   },
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 10,
+    backgroundColor: '#fff',
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    marginBottom: 1,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
   },
-  menuItemLeft: {
+  menuLeft: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
   },
-  menuIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  menuItemText: {
+  menuText: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#fff',
+    color: '#000',
+    fontWeight: '500',
+  },
+  logoutSection: {
+    marginHorizontal: 20,
+    marginVertical: 30,
   },
   logoutButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(231, 76, 60, 0.1)',
-    borderRadius: 12,
-    padding: 16,
-    marginHorizontal: 20,
-    marginBottom: 20,
+    backgroundColor: '#fff',
+    paddingVertical: 14,
     gap: 10,
     borderWidth: 1,
-    borderColor: '#e74c3c',
+    borderColor: '#f00',
   },
-  logoutText: {
+  logoutButtonText: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#e74c3c',
-  },
-  footer: {
-    alignItems: 'center',
-    paddingBottom: 40,
-    paddingHorizontal: 20,
-  },
-  footerText: {
-    fontSize: 12,
-    color: '#64748b',
-    marginBottom: 4,
+    fontWeight: 'bold',
+    color: '#f00',
   },
 });

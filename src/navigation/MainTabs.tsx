@@ -18,15 +18,15 @@ export default function MainTabs({ onLogout }: MainTabsProps) {
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#1a1a2e',
-          borderTopColor: 'rgba(255, 255, 255, 0.1)',
+          backgroundColor: '#fff',
+          borderTopColor: '#eee',
           borderTopWidth: 1,
           paddingBottom: 8,
           paddingTop: 8,
           height: 70,
         },
-        tabBarActiveTintColor: '#e74c3c',
-        tabBarInactiveTintColor: '#94a3b8',
+        tabBarActiveTintColor: '#000',
+        tabBarInactiveTintColor: '#999',
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '600',

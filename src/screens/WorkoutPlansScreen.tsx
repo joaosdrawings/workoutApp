@@ -8,7 +8,6 @@ import {
   TextInput,
   Modal,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { workoutPlans } from '../data/mockData';
 import { WorkoutPlan } from '../types';
@@ -37,21 +36,8 @@ export default function WorkoutPlansScreen({ navigation }: WorkoutPlansScreenPro
     setModalVisible(true);
   };
 
-  const getDifficultyColor = (difficulty: string) => {
-    switch (difficulty) {
-      case 'Beginner':
-        return '#27ae60';
-      case 'Intermediate':
-        return '#f39c12';
-      case 'Advanced':
-        return '#e74c3c';
-      default:
-        return '#94a3b8';
-    }
-  };
-
   return (
-    <LinearGradient colors={['#1a1a2e', '#16213e']} style={styles.container}>
+    <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Workout Plans</Text>
@@ -60,11 +46,11 @@ export default function WorkoutPlansScreen({ navigation }: WorkoutPlansScreenPro
 
       {/* Search Bar */}
       <View style={styles.searchContainer}>
-        <Ionicons name="search" size={20} color="#94a3b8" style={styles.searchIcon} />
+        <Ionicons name="search" size={20} color="#666" style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
           placeholder="Search plans..."
-          placeholderTextColor="#64748b"
+          placeholderTextColor="#999"
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
@@ -105,51 +91,25 @@ export default function WorkoutPlansScreen({ navigation }: WorkoutPlansScreenPro
             style={styles.planCard}
             onPress={() => handlePlanPress(plan)}
           >
-            <LinearGradient
-              colors={['rgba(255, 255, 255, 0.08)', 'rgba(255, 255, 255, 0.04)']}
-              style={styles.planCardGradient}
-            >
-              <View style={styles.planCardHeader}>
-                <View style={styles.planCardTitleContainer}>
-                  <Text style={styles.planCardTitle}>{plan.name}</Text>
-                  <View
-                    style={[
-                      styles.difficultyBadge,
-                      { backgroundColor: getDifficultyColor(plan.difficulty) + '30' },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.difficultyText,
-                        { color: getDifficultyColor(plan.difficulty) },
-                      ]}
-                    >
-                      {plan.difficulty}
-                    </Text>
-                  </View>
-                </View>
-                <Ionicons name="chevron-forward" size={24} color="#94a3b8" />
-              </View>
-
-              <Text style={styles.planDescription} numberOfLines={2}>
-                {plan.description}
-              </Text>
-
-              <View style={styles.planMetaContainer}>
-                <View style={styles.metaItem}>
-                  <Ionicons name="time-outline" size={18} color="#e74c3c" />
-                  <Text style={styles.metaText}>{plan.duration}</Text>
-                </View>
-                <View style={styles.metaItem}>
-                  <Ionicons name="calendar-outline" size={18} color="#3498db" />
-                  <Text style={styles.metaText}>{plan.daysPerWeek}x / week</Text>
-                </View>
-                <View style={styles.metaItem}>
-                  <Ionicons name="fitness-outline" size={18} color="#f39c12" />
-                  <Text style={styles.metaText}>{plan.exercises.length} exercises</Text>
+            <View style={styles.planCardHeader}>
+              <View style={styles.planCardTitleContainer}>
+                <Text style={styles.planCardTitle}>{plan.name}</Text>
+                <View style={styles.difficultyBadge}>
+                  <Text style={styles.difficultyText}>{plan.difficulty}</Text>
                 </View>
               </View>
-            </LinearGradient>
+              <Ionicons name="chevron-forward" size={24} color="#666" />
+            </View>
+
+            <Text style={styles.planDescription} numberOfLines={2}>
+              {plan.description}
+            </Text>
+
+            <View style={styles.planMetaContainer}>
+              <Text style={styles.metaText}>{plan.duration}</Text>
+              <Text style={styles.metaText}>{plan.daysPerWeek}x / week</Text>
+              <Text style={styles.metaText}>{plan.exercises.length} exercises</Text>
+            </View>
           </TouchableOpacity>
         ))}
       </ScrollView>
@@ -163,136 +123,106 @@ export default function WorkoutPlansScreen({ navigation }: WorkoutPlansScreenPro
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            <LinearGradient
-              colors={['#1a1a2e', '#16213e']}
-              style={styles.modalGradient}
-            >
-              {/* Modal Header */}
-              <View style={styles.modalHeader}>
-                <TouchableOpacity
-                  onPress={() => setModalVisible(false)}
-                  style={styles.closeButton}
-                >
-                  <Ionicons name="close" size={28} color="#fff" />
-                </TouchableOpacity>
-              </View>
+            <View style={styles.modalHeader}>
+              <TouchableOpacity
+                onPress={() => setModalVisible(false)}
+                style={styles.closeButton}
+              >
+                <Ionicons name="close" size={28} color="#000" />
+              </TouchableOpacity>
+            </View>
 
-              {selectedPlan && (
-                <ScrollView showsVerticalScrollIndicator={false}>
-                  <View style={styles.modalBody}>
-                    <Text style={styles.modalTitle}>{selectedPlan.name}</Text>
-                    <View
-                      style={[
-                        styles.modalDifficultyBadge,
-                        { backgroundColor: getDifficultyColor(selectedPlan.difficulty) + '30' },
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          styles.modalDifficultyText,
-                          { color: getDifficultyColor(selectedPlan.difficulty) },
-                        ]}
-                      >
-                        {selectedPlan.difficulty}
-                      </Text>
-                    </View>
+            {selectedPlan && (
+              <ScrollView showsVerticalScrollIndicator={false} style={styles.modalBody}>
+                <Text style={styles.modalTitle}>{selectedPlan.name}</Text>
+                <View style={styles.modalDifficultyBadge}>
+                  <Text style={styles.modalDifficultyText}>{selectedPlan.difficulty}</Text>
+                </View>
 
-                    <Text style={styles.modalDescription}>{selectedPlan.description}</Text>
+                <Text style={styles.modalDescription}>{selectedPlan.description}</Text>
 
-                    <View style={styles.modalMetaContainer}>
-                      <View style={styles.modalMetaItem}>
-                        <Ionicons name="time-outline" size={24} color="#e74c3c" />
-                        <Text style={styles.modalMetaLabel}>Duration</Text>
-                        <Text style={styles.modalMetaValue}>{selectedPlan.duration}</Text>
-                      </View>
-                      <View style={styles.modalMetaItem}>
-                        <Ionicons name="calendar-outline" size={24} color="#3498db" />
-                        <Text style={styles.modalMetaLabel}>Frequency</Text>
-                        <Text style={styles.modalMetaValue}>{selectedPlan.daysPerWeek}x / week</Text>
-                      </View>
-                      <View style={styles.modalMetaItem}>
-                        <Ionicons name="fitness-outline" size={24} color="#f39c12" />
-                        <Text style={styles.modalMetaLabel}>Exercises</Text>
-                        <Text style={styles.modalMetaValue}>{selectedPlan.exercises.length}</Text>
-                      </View>
-                    </View>
-
-                    <Text style={styles.exercisesTitle}>Exercises</Text>
-                    {selectedPlan.exercises.map((workoutExercise, index) => (
-                      <View key={index} style={styles.exerciseCard}>
-                        <View style={styles.exerciseNumber}>
-                          <Text style={styles.exerciseNumberText}>{index + 1}</Text>
-                        </View>
-                        <View style={styles.exerciseInfo}>
-                          <Text style={styles.exerciseName}>{workoutExercise.exercise.name}</Text>
-                          <Text style={styles.exerciseMeta}>
-                            {workoutExercise.sets} sets × {workoutExercise.reps} reps
-                          </Text>
-                          <Text style={styles.exerciseRest}>
-                            Rest: {workoutExercise.rest}s
-                          </Text>
-                        </View>
-                        <View style={styles.exerciseMuscle}>
-                          <Text style={styles.exerciseMuscleText}>
-                            {workoutExercise.exercise.muscleGroup}
-                          </Text>
-                        </View>
-                      </View>
-                    ))}
+                <View style={styles.modalMetaContainer}>
+                  <View style={styles.modalMetaItem}>
+                    <Text style={styles.modalMetaLabel}>Duration</Text>
+                    <Text style={styles.modalMetaValue}>{selectedPlan.duration}</Text>
                   </View>
+                  <View style={styles.modalMetaItem}>
+                    <Text style={styles.modalMetaLabel}>Frequency</Text>
+                    <Text style={styles.modalMetaValue}>{selectedPlan.daysPerWeek}x / week</Text>
+                  </View>
+                  <View style={styles.modalMetaItem}>
+                    <Text style={styles.modalMetaLabel}>Exercises</Text>
+                    <Text style={styles.modalMetaValue}>{selectedPlan.exercises.length}</Text>
+                  </View>
+                </View>
 
-                  <TouchableOpacity
-                    style={styles.startButton}
-                    onPress={() => {
-                      setModalVisible(false);
-                      navigation.navigate('ActiveWorkout');
-                    }}
-                  >
-                    <LinearGradient
-                      colors={['#e74c3c', '#c0392b']}
-                      style={styles.startButtonGradient}
-                    >
-                      <Ionicons name="play-circle" size={24} color="#fff" />
-                      <Text style={styles.startButtonText}>Start This Plan</Text>
-                    </LinearGradient>
-                  </TouchableOpacity>
-                </ScrollView>
-              )}
-            </LinearGradient>
+                <Text style={styles.exercisesTitle}>Exercises</Text>
+                {selectedPlan.exercises.map((workoutExercise, index) => (
+                  <View key={index} style={styles.exerciseCard}>
+                    <View style={styles.exerciseNumber}>
+                      <Text style={styles.exerciseNumberText}>{index + 1}</Text>
+                    </View>
+                    <View style={styles.exerciseInfo}>
+                      <Text style={styles.exerciseName}>{workoutExercise.exercise.name}</Text>
+                      <Text style={styles.exerciseMeta}>
+                        {workoutExercise.sets} sets × {workoutExercise.reps} reps
+                      </Text>
+                      <Text style={styles.exerciseRest}>Rest: {workoutExercise.rest}s</Text>
+                    </View>
+                  </View>
+                ))}
+
+                <TouchableOpacity
+                  style={styles.startButton}
+                  onPress={() => {
+                    setModalVisible(false);
+                    navigation.navigate('ActiveWorkout');
+                  }}
+                >
+                  <Ionicons name="play-circle" size={24} color="#fff" />
+                  <Text style={styles.startButtonText}>Start This Plan</Text>
+                </TouchableOpacity>
+              </ScrollView>
+            )}
           </View>
         </View>
       </Modal>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f5',
   },
   header: {
     paddingHorizontal: 20,
     paddingTop: 60,
     paddingBottom: 20,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
   },
   headerTitle: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginBottom: 4,
   },
   headerSubtitle: {
     fontSize: 16,
-    color: '#94a3b8',
+    color: '#999',
   },
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 12,
+    backgroundColor: '#fff',
     marginHorizontal: 20,
+    marginVertical: 15,
     paddingHorizontal: 15,
-    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#eee',
   },
   searchIcon: {
     marginRight: 10,
@@ -301,26 +231,27 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     fontSize: 16,
-    color: '#fff',
+    color: '#000',
   },
   filterContainer: {
     paddingHorizontal: 20,
-    marginBottom: 20,
+    marginBottom: 15,
   },
   filterButton: {
     paddingHorizontal: 20,
     paddingVertical: 10,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#eee',
     marginRight: 10,
   },
   filterButtonActive: {
-    backgroundColor: '#e74c3c',
+    backgroundColor: '#000',
   },
   filterText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#94a3b8',
+    color: '#666',
   },
   filterTextActive: {
     color: '#fff',
@@ -331,11 +262,10 @@ const styles = StyleSheet.create({
   },
   planCard: {
     marginBottom: 16,
-    borderRadius: 16,
-    overflow: 'hidden',
-  },
-  planCardGradient: {
-    padding: 20,
+    padding: 16,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#eee',
   },
   planCardHeader: {
     flexDirection: 'row',
@@ -347,53 +277,44 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   planCardTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginBottom: 8,
   },
   difficultyBadge: {
     alignSelf: 'flex-start',
     paddingHorizontal: 12,
     paddingVertical: 4,
-    borderRadius: 12,
+    backgroundColor: '#f0f0f0',
   },
   difficultyText: {
     fontSize: 12,
     fontWeight: '600',
+    color: '#666',
   },
   planDescription: {
     fontSize: 14,
-    color: '#94a3b8',
-    marginBottom: 16,
+    color: '#666',
+    marginBottom: 12,
     lineHeight: 20,
   },
   planMetaContainer: {
     flexDirection: 'row',
     gap: 16,
   },
-  metaItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
   metaText: {
     fontSize: 13,
-    color: '#fff',
+    color: '#999',
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'flex-end',
   },
   modalContent: {
     height: '90%',
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
-    overflow: 'hidden',
-  },
-  modalGradient: {
-    flex: 1,
+    backgroundColor: '#fff',
   },
   modalHeader: {
     flexDirection: 'row',
@@ -401,47 +322,51 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingHorizontal: 20,
     paddingBottom: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
   },
   closeButton: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: '#f0f0f0',
     justifyContent: 'center',
     alignItems: 'center',
   },
   modalBody: {
     paddingHorizontal: 20,
-    paddingBottom: 30,
+    paddingVertical: 20,
   },
   modalTitle: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginBottom: 12,
   },
   modalDifficultyBadge: {
     alignSelf: 'flex-start',
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 16,
+    backgroundColor: '#f0f0f0',
     marginBottom: 16,
   },
   modalDifficultyText: {
     fontSize: 14,
     fontWeight: '600',
+    color: '#666',
   },
   modalDescription: {
     fontSize: 16,
-    color: '#94a3b8',
+    color: '#666',
     lineHeight: 24,
     marginBottom: 24,
   },
   modalMetaContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 16,
+    backgroundColor: '#f9f9f9',
+    borderWidth: 1,
+    borderColor: '#eee',
     padding: 20,
     marginBottom: 24,
   },
@@ -450,34 +375,34 @@ const styles = StyleSheet.create({
   },
   modalMetaLabel: {
     fontSize: 12,
-    color: '#94a3b8',
-    marginTop: 8,
+    color: '#999',
+    marginBottom: 4,
   },
   modalMetaValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
-    marginTop: 4,
+    color: '#000',
   },
   exercisesTitle: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 16,
+    color: '#000',
+    marginBottom: 12,
   },
   exerciseCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+    backgroundColor: '#f9f9f9',
+    borderWidth: 1,
+    borderColor: '#eee',
+    padding: 12,
+    marginBottom: 10,
   },
   exerciseNumber: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#e74c3c',
+    backgroundColor: '#000',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -493,41 +418,26 @@ const styles = StyleSheet.create({
   exerciseName: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#fff',
+    color: '#000',
     marginBottom: 4,
   },
   exerciseMeta: {
     fontSize: 13,
-    color: '#94a3b8',
+    color: '#999',
     marginBottom: 2,
   },
   exerciseRest: {
     fontSize: 12,
-    color: '#64748b',
-  },
-  exerciseMuscle: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    backgroundColor: 'rgba(52, 152, 219, 0.2)',
-    borderRadius: 8,
-  },
-  exerciseMuscleText: {
-    fontSize: 11,
-    color: '#3498db',
-    fontWeight: '600',
+    color: '#999',
   },
   startButton: {
-    marginHorizontal: 20,
-    marginTop: 10,
-    marginBottom: 20,
-    borderRadius: 16,
-    overflow: 'hidden',
-  },
-  startButtonGradient: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 18,
+    backgroundColor: '#000',
+    paddingVertical: 16,
+    marginTop: 20,
+    marginBottom: 40,
     gap: 10,
   },
   startButtonText: {

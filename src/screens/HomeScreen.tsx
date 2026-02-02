@@ -7,7 +7,6 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { workoutPlans } from '../data/mockData';
 
@@ -19,10 +18,10 @@ interface HomeScreenProps {
 
 export default function HomeScreen({ navigation }: HomeScreenProps) {
   const quickStats = [
-    { label: 'Workouts', value: '24', icon: 'barbell' as const, color: '#e74c3c' },
-    { label: 'This Week', value: '4', icon: 'calendar' as const, color: '#3498db' },
-    { label: 'Streak', value: '12', icon: 'flame' as const, color: '#f39c12' },
-    { label: 'Total Time', value: '18h', icon: 'time' as const, color: '#9b59b6' },
+    { label: 'Workouts', value: '24', icon: 'barbell' as const },
+    { label: 'This Week', value: '4', icon: 'calendar' as const },
+    { label: 'Streak', value: '12', icon: 'flame' as const },
+    { label: 'Total Time', value: '18h', icon: 'time' as const },
   ];
 
   const recentWorkouts = [
@@ -32,7 +31,7 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
   ];
 
   return (
-    <LinearGradient colors={['#1a1a2e', '#16213e']} style={styles.container}>
+    <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View style={styles.header}>
@@ -41,8 +40,7 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
             <Text style={styles.userName}>Ready to crush it?</Text>
           </View>
           <TouchableOpacity style={styles.notificationButton}>
-            <Ionicons name="notifications-outline" size={24} color="#fff" />
-            <View style={styles.notificationBadge} />
+            <Ionicons name="notifications-outline" size={24} color="#000" />
           </TouchableOpacity>
         </View>
 
@@ -50,9 +48,7 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
         <View style={styles.statsContainer}>
           {quickStats.map((stat, index) => (
             <View key={index} style={styles.statCard}>
-              <View style={[styles.statIconContainer, { backgroundColor: stat.color + '20' }]}>
-                <Ionicons name={stat.icon} size={24} color={stat.color} />
-              </View>
+              <Ionicons name={stat.icon} size={24} color="#000" />
               <Text style={styles.statValue}>{stat.value}</Text>
               <Text style={styles.statLabel}>{stat.label}</Text>
             </View>
@@ -64,29 +60,19 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
           <Text style={styles.sectionTitle}>Quick Actions</Text>
           <View style={styles.actionContainer}>
             <TouchableOpacity
-              style={styles.actionButton}
+              style={[styles.actionButton, styles.actionButtonPrimary]}
               onPress={() => navigation.navigate('ActiveWorkout')}
             >
-              <LinearGradient
-                colors={['#e74c3c', '#c0392b']}
-                style={styles.actionButtonGradient}
-              >
-                <Ionicons name="play-circle" size={32} color="#fff" />
-                <Text style={styles.actionButtonText}>Start Workout</Text>
-              </LinearGradient>
+              <Ionicons name="play-circle" size={32} color="#fff" />
+              <Text style={styles.actionButtonText}>Start Workout</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={styles.actionButton}
+              style={[styles.actionButton, styles.actionButtonSecondary]}
               onPress={() => navigation.navigate('WorkoutPlans')}
             >
-              <LinearGradient
-                colors={['#3498db', '#2980b9']}
-                style={styles.actionButtonGradient}
-              >
-                <Ionicons name="calendar" size={32} color="#fff" />
-                <Text style={styles.actionButtonText}>Browse Plans</Text>
-              </LinearGradient>
+              <Ionicons name="calendar" size={32} color="#000" />
+              <Text style={styles.actionButtonText}>Browse Plans</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -106,28 +92,14 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
                 style={styles.planCard}
                 onPress={() => navigation.navigate('WorkoutPlans')}
               >
-                <LinearGradient
-                  colors={['rgba(231, 76, 60, 0.8)', 'rgba(192, 57, 43, 0.8)']}
-                  style={styles.planCardGradient}
-                >
-                  <View style={styles.planBadge}>
-                    <Text style={styles.planBadgeText}>{plan.difficulty}</Text>
-                  </View>
-                  <Text style={styles.planName}>{plan.name}</Text>
-                  <Text style={styles.planDescription} numberOfLines={2}>
-                    {plan.description}
-                  </Text>
-                  <View style={styles.planMeta}>
-                    <View style={styles.planMetaItem}>
-                      <Ionicons name="time-outline" size={16} color="#fff" />
-                      <Text style={styles.planMetaText}>{plan.duration}</Text>
-                    </View>
-                    <View style={styles.planMetaItem}>
-                      <Ionicons name="fitness-outline" size={16} color="#fff" />
-                      <Text style={styles.planMetaText}>{plan.exercises.length} exercises</Text>
-                    </View>
-                  </View>
-                </LinearGradient>
+                <Text style={styles.planName}>{plan.name}</Text>
+                <Text style={styles.planDescription} numberOfLines={2}>
+                  {plan.description}
+                </Text>
+                <View style={styles.planMeta}>
+                  <Text style={styles.planMetaText}>{plan.duration}</Text>
+                  <Text style={styles.planMetaText}>{plan.exercises.length} exercises</Text>
+                </View>
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -138,10 +110,7 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
           <Text style={styles.sectionTitle}>Recent Workouts</Text>
           {recentWorkouts.map((workout, index) => (
             <TouchableOpacity key={index} style={styles.recentCard}>
-              <View style={styles.recentIconContainer}>
-                <Ionicons name="barbell" size={24} color="#e74c3c" />
-              </View>
-              <View style={styles.recentContent}>
+              <View>
                 <Text style={styles.recentName}>{workout.name}</Text>
                 <Text style={styles.recentMeta}>{workout.date}</Text>
               </View>
@@ -152,22 +121,15 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
             </TouchableOpacity>
           ))}
         </View>
-
-        {/* Motivation Quote */}
-        <View style={styles.quoteContainer}>
-          <Ionicons name="quote" size={24} color="#e74c3c" style={styles.quoteIcon} />
-          <Text style={styles.quoteText}>
-            "The only bad workout is the one that didn't happen."
-          </Text>
-        </View>
       </ScrollView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f5',
   },
   header: {
     flexDirection: 'row',
@@ -175,64 +137,51 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 20,
     paddingTop: 60,
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
   },
   greeting: {
     fontSize: 16,
-    color: '#94a3b8',
+    color: '#999',
   },
   userName: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginTop: 4,
   },
   notificationButton: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: '#f0f0f0',
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  notificationBadge: {
-    position: 'absolute',
-    top: 8,
-    right: 8,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#e74c3c',
   },
   statsContainer: {
     flexDirection: 'row',
     paddingHorizontal: 20,
-    marginBottom: 20,
+    paddingVertical: 20,
     gap: 12,
   },
   statCard: {
     flex: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 16,
+    backgroundColor: '#fff',
     padding: 12,
     alignItems: 'center',
-  },
-  statIconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: '#eee',
   },
   statValue: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff',
-    marginBottom: 2,
+    color: '#000',
+    marginVertical: 8,
   },
   statLabel: {
     fontSize: 11,
-    color: '#94a3b8',
+    color: '#999',
   },
   section: {
     marginBottom: 24,
@@ -247,12 +196,12 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginBottom: 16,
   },
   seeAll: {
     fontSize: 14,
-    color: '#e74c3c',
+    color: '#007AFF',
     fontWeight: '600',
   },
   actionContainer: {
@@ -261,96 +210,70 @@ const styles = StyleSheet.create({
   },
   actionButton: {
     flex: 1,
-    borderRadius: 16,
-    overflow: 'hidden',
-  },
-  actionButtonGradient: {
     padding: 20,
     alignItems: 'center',
     gap: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+  actionButtonPrimary: {
+    backgroundColor: '#000',
+  },
+  actionButtonSecondary: {
+    backgroundColor: '#fff',
   },
   actionButtonText: {
-    color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#000',
   },
   planCard: {
     width: width * 0.7,
     marginRight: 16,
-    borderRadius: 16,
-    overflow: 'hidden',
-  },
-  planCardGradient: {
     padding: 20,
-    minHeight: 200,
-  },
-  planBadge: {
-    alignSelf: 'flex-start',
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-    marginBottom: 12,
-  },
-  planBadgeText: {
-    color: '#fff',
-    fontSize: 12,
-    fontWeight: '600',
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#ddd',
   },
   planName: {
-    fontSize: 22,
+    fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginBottom: 8,
   },
   planDescription: {
     fontSize: 14,
-    color: 'rgba(255, 255, 255, 0.9)',
-    marginBottom: 16,
+    color: '#666',
+    marginBottom: 12,
     lineHeight: 20,
   },
   planMeta: {
     flexDirection: 'row',
-    gap: 16,
-  },
-  planMetaItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+    gap: 12,
   },
   planMetaText: {
-    color: '#fff',
+    color: '#999',
     fontSize: 13,
   },
   recentCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 16,
+    justifyContent: 'space-between',
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#eee',
     padding: 16,
     marginBottom: 12,
-  },
-  recentIconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: 'rgba(231, 76, 60, 0.2)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-  recentContent: {
-    flex: 1,
   },
   recentName: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#fff',
+    color: '#000',
     marginBottom: 4,
   },
   recentMeta: {
     fontSize: 13,
-    color: '#94a3b8',
+    color: '#999',
   },
   recentStats: {
     alignItems: 'flex-end',
@@ -358,29 +281,11 @@ const styles = StyleSheet.create({
   recentDuration: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#e74c3c',
+    color: '#000',
     marginBottom: 2,
   },
   recentExercises: {
     fontSize: 12,
-    color: '#94a3b8',
-  },
-  quoteContainer: {
-    marginHorizontal: 20,
-    marginBottom: 30,
-    padding: 20,
-    backgroundColor: 'rgba(231, 76, 60, 0.1)',
-    borderLeftWidth: 4,
-    borderLeftColor: '#e74c3c',
-    borderRadius: 12,
-  },
-  quoteIcon: {
-    marginBottom: 8,
-  },
-  quoteText: {
-    fontSize: 16,
-    fontStyle: 'italic',
-    color: '#fff',
-    lineHeight: 24,
+    color: '#999',
   },
 });

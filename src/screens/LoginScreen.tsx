@@ -10,7 +10,6 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 
 interface LoginScreenProps {
@@ -30,10 +29,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
   };
 
   return (
-    <LinearGradient
-      colors={['#1a1a2e', '#16213e', '#0f3460']}
-      style={styles.container}
-    >
+    <View style={styles.container}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardView}
@@ -124,16 +120,9 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
             )}
 
             <TouchableOpacity style={styles.authButton} onPress={handleAuth}>
-              <LinearGradient
-                colors={['#e74c3c', '#c0392b']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={styles.authButtonGradient}
-              >
-                <Text style={styles.authButtonText}>
-                  {isLogin ? 'Login' : 'Create Account'}
-                </Text>
-              </LinearGradient>
+              <Text style={styles.authButtonText}>
+                {isLogin ? 'Login' : 'Create Account'}
+              </Text>
             </TouchableOpacity>
 
             <View style={styles.divider}>
@@ -159,13 +148,14 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f5',
   },
   keyboardView: {
     flex: 1,
@@ -182,8 +172,6 @@ const styles = StyleSheet.create({
   logoCircle: {
     width: 100,
     height: 100,
-    borderRadius: 50,
-    backgroundColor: 'rgba(231, 76, 60, 0.2)',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 15,
@@ -191,52 +179,49 @@ const styles = StyleSheet.create({
   logoText: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
     marginBottom: 5,
   },
   tagline: {
     fontSize: 16,
-    color: '#94a3b8',
+    color: '#666',
   },
   formContainer: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 20,
+    backgroundColor: '#fff',
     padding: 20,
     marginBottom: 20,
   },
   tabContainer: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 10,
-    padding: 4,
+    padding: 0,
     marginBottom: 20,
   },
   tab: {
     flex: 1,
     paddingVertical: 12,
     alignItems: 'center',
-    borderRadius: 8,
+    borderBottomWidth: 2,
+    borderBottomColor: '#ddd',
   },
   activeTab: {
-    backgroundColor: '#e74c3c',
+    borderBottomColor: '#000',
   },
   tabText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#94a3b8',
+    color: '#999',
   },
   activeTabText: {
-    color: '#fff',
+    color: '#000',
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 12,
+    backgroundColor: '#f9f9f9',
     paddingHorizontal: 15,
     marginBottom: 15,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ddd',
   },
   inputIcon: {
     marginRight: 10,
@@ -245,19 +230,20 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 15,
     fontSize: 16,
-    color: '#fff',
+    color: '#000',
   },
   forgotPassword: {
     alignSelf: 'flex-end',
     marginBottom: 20,
   },
   forgotPasswordText: {
-    color: '#e74c3c',
+    color: '#007AFF',
     fontSize: 14,
   },
   authButton: {
-    borderRadius: 12,
-    overflow: 'hidden',
+    backgroundColor: '#000',
+    paddingVertical: 16,
+    alignItems: 'center',
     marginBottom: 20,
   },
   authButtonGradient: {
@@ -277,26 +263,25 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: '#ddd',
   },
   dividerText: {
     marginHorizontal: 10,
-    color: '#64748b',
+    color: '#999',
     fontSize: 14,
   },
   socialButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 12,
+    backgroundColor: '#f9f9f9',
     paddingVertical: 14,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#ddd',
   },
   socialButtonText: {
-    color: '#fff',
+    color: '#000',
     fontSize: 16,
     fontWeight: '600',
     marginLeft: 10,
@@ -306,7 +291,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   guestButtonText: {
-    color: '#94a3b8',
+    color: '#666',
     fontSize: 14,
     textDecorationLine: 'underline',
   },

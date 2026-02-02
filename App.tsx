@@ -18,7 +18,7 @@ export default function App() {
   if (!isLoggedIn) {
     return (
       <>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <LoginScreen onLogin={handleLogin} />
       </>
     );
@@ -26,7 +26,7 @@ export default function App() {
 
   return (
     <>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <NavigationContainer>
         <AppNavigator onLogout={handleLogout} />
       </NavigationContainer>
