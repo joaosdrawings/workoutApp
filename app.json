@@ -13,8 +13,7 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.joaomoita.firstapp"
+      "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
